@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مجمع حلقات البراء بن مالك لتحفيظ القرآن الكريم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              teal: '#25626c',
+              tealDark: '#1b4951',
+              amber: '#ef8f04',
+              amberDark: '#cf7a00',
+              navy: '#304b68',
+              navyLight: '#43658a',
+              sand: '#f6f8f9',
+              plum: '#721520'
+            }
+          },
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --brand-teal: #25626c;
+      --brand-amber: #ef8f04;
+      --brand-navy: #304b68;
+      --brand-sand: #f6f8f9;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--brand-sand);
+      color: var(--brand-navy);
+      overflow-x: hidden;
+    }
+    .page-view { display: none; animation: fadeIn .24s ease; }
+    .page-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .soft-card {
+      background: #fff;
+      border: 1px solid rgba(30,53,87,.09);
+      box-shadow: 0 14px 34px -14px rgba(30,53,87,.12);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .soft-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px -16px rgba(37,98,108,.18);
+    }
+    .nav-btn.active { color: var(--brand-teal); background: rgba(37,98,108,.10); }
+    .pill-badge { background: rgba(37,98,108,.11); color: var(--brand-teal); }
+    .admin-tab.active { background: var(--brand-teal); color: #fff; }
+    .filter-chip.active { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+    .hero-quran-frame {
+      background: radial-gradient(circle at 20% 20%, rgba(239,143,4,.22), transparent 55%),
+                  linear-gradient(135deg, #1d354d 0%, #25626c 65%, #174047 100%);
+    }
+    .donate-cta-banner {
+      background: linear-gradient(135deg, #25626c 0%, #1b4951 60%, #304b68 100%);
+    }
+    .news-media-a4-portrait { aspect-ratio: 210 / 297; }
+    .news-media-a4-landscape { aspect-ratio: 297 / 210; }
+    .news-media-square { aspect-ratio: 1 / 1; }
+    .news-media-video { aspect-ratio: 16 / 10; }
+    .news-media-auto { min-height: 180px; max-height: 440px; }
+
+    /* Moving announcement ticker */
+    .ticker-wrap { overflow: hidden; white-space: nowrap; }
+    .ticker-track {
+      display: inline-flex;
+      gap: 3rem;
+      animation: tickerMove 22s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Announcement Banner -->
+  <div id="announcementBar" class="bg-brand-amber/15 border-b border-brand-amber/30 text-brand-navy py-2 px-4 text-xs sm:text-sm font-extrabold ticker-wrap">
+    <div class="ticker-track">
+      <span id="announcementText">مرحباً بكم في مجمع حلقات البراء بن مالك — التسجيل مفتوح لحلقات العصر والمغرب.</span>
+      <span id="announcementTextDup">مرحباً بكم في مجمع حلقات البراء بن مالك — التسجيل مفتوح لحلقات العصر والمغرب.</span>
+    </div>
+  </div>
+
+  <!-- Header (Mobile: pages/menu on left, logo on right via flex-row-reverse on < lg) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-navy/10">
+    <div class="max-w-7xl mx-auto px-4 h-16 sm:h-20 flex flex-row-reverse lg:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <button onclick="toggleMobileMenu()" aria-label="القائمة" class="lg:hidden h-11 w-11 rounded-xl border border-brand-navy/15 bg-brand-sand/70 hover:bg-brand-sand text-brand-navy flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+        <button onclick="navigateTo('donate')" class="hidden lg:inline-flex bg-brand-teal hover:bg-brand-tealDark text-white text-sm font-extrabold px-5 py-2.5 rounded-full shadow-sm">تبرع الآن</button>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-2 text-sm font-extrabold text-brand-navy/85">
+        <button onclick="navigateTo('home')" data-nav="home" class="nav-btn active px-3.5 py-2 rounded-full hover:text-brand-teal transition">الرئيسية</button>
+        <button onclick="navigateTo('about')" data-nav="about" class="nav-btn px-3.5 py-2 rounded-full hover:text-brand-teal transition">من نحن؟</button>
+        <button onclick="navigateTo('news')" data-nav="news" class="nav-btn px-3.5 py-2 rounded-full hover:text-brand-teal transition">الأخبار</button>
+        <button onclick="navigateTo('reports')" data-nav="reports" class="nav-btn px-3.5 py-2 rounded-full hover:text-brand-teal transition">التقارير</button>
+        <button onclick="navigateTo('join')" data-nav="join" class="nav-btn px-3.5 py-2 rounded-full hover:text-brand-teal transition">الانضمام إلينا</button>
+        <button onclick="navigateTo('donate')" data-nav="donate" class="nav-btn px-3.5 py-2 rounded-full hover:text-brand-teal transition">للتبرع</button>
+      </nav>
+
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-right min-w-0">
+        <div id="headerLongLogoWrap" class="h-11 sm:h-13 max-w-[230px] sm:max-w-[300px] flex items-center overflow-hidden">
+          <img id="headerLongLogoImg" src="" alt="الشعار الطويل لمجمع البراء بن مالك" class="h-full w-auto object-contain hidden" />
+          <div id="headerLongLogoFallback" class="flex items-center gap-2.5">
+            <div class="h-11 w-11 rounded-2xl bg-white border border-brand-navy/10 flex items-center justify-center p-1 shrink-0 shadow-sm">
+              <svg viewBox="0 0 120 120" class="h-full w-full" aria-hidden="true">
+                <path d="M26 22 L62 58 L92 28 L100 36 L68 68 L84 84 L84 102 L72 102 L72 88 L20 36 Z" fill="#25626c"/>
+                <path d="M22 62 L52 32 L60 40 L30 70 Z" fill="#ef8f04"/>
+              </svg>
+            </div>
+            <div class="leading-tight truncate">
+              <div id="headerOrgName" class="text-xs sm:text-sm font-black text-brand-navy truncate">مجمع حلقات البراء بن مالك</div>
+              <div id="headerOrgSub" class="text-[10px] font-bold text-brand-amber truncate">لتحفيظ القرآن الكريم</div>
+            </div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Slide Drawer -->
+  <div id="mobileDrawer" class="hidden fixed inset-0 z-50 lg:hidden">
+    <div onclick="closeMobileMenu()" class="fixed inset-0 bg-black/45 backdrop-blur-[2px]"></div>
+    <aside class="relative z-10 w-72 max-w-[82vw] h-full bg-white text-brand-navy shadow-2xl p-5 flex flex-col justify-between overflow-y-auto">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between border-b border-brand-navy/10 pb-4">
+          <div class="flex items-center gap-2">
+            <div class="h-10 w-10 rounded-lg bg-white border border-brand-navy/10 flex items-center justify-center p-1">
+              <svg viewBox="0 0 120 120" class="h-full w-full" aria-hidden="true">
+                <path d="M26 22 L62 58 L92 28 L100 36 L68 68 L84 84 L84 102 L72 102 L72 88 L20 36 Z" fill="#25626c"/>
+                <path d="M22 62 L52 32 L60 40 L30 70 Z" fill="#ef8f04"/>
+              </svg>
+            </div>
+            <div class="leading-tight text-right">
+              <div class="text-xs font-black">مجمع البراء بن مالك</div>
+              <div class="text-[10px] font-bold text-brand-amber">قائمة الصفحات</div>
+            </div>
+          </div>
+          <button onclick="closeMobileMenu()" aria-label="إغلاق" class="h-9 w-9 rounded-xl bg-brand-sand font-black text-brand-navy">✕</button>
+        </div>
+        <nav class="flex flex-col gap-1.5 text-sm font-extrabold">
+          <button onclick="navigateTo('home'); closeMobileMenu();" data-nav="home" class="nav-btn active w-full text-right px-4 py-3 rounded-xl hover:bg-brand-sand">الرئيسية</button>
+          <button onclick="navigateTo('about'); closeMobileMenu();" data-nav="about" class="nav-btn w-full text-right px-4 py-3 rounded-xl hover:bg-brand-sand">من نحن؟</button>
+          <button onclick="navigateTo('news'); closeMobileMenu();" data-nav="news" class="nav-btn w-full text-right px-4 py-3 rounded-xl hover:bg-brand-sand">الأخبار</button>
+          <button onclick="navigateTo('reports'); closeMobileMenu();" data-nav="reports" class="nav-btn w-full text-right px-4 py-3 rounded-xl hover:bg-brand-sand">التقارير</button>
+          <button onclick="navigateTo('join'); closeMobileMenu();" data-nav="join" class="nav-btn w-full text-right px-4 py-3 rounded-xl hover:bg-brand-sand">الانضمام إلينا</button>
+          <button onclick="navigateTo('donate'); closeMobileMenu();" data-nav="donate" class="nav-btn w-full text-right px-4 py-3 rounded-xl hover:bg-brand-sand">للتبرع</button>
+        </nav>
+      </div>
+      <div class="pt-4 border-t border-brand-navy/10">
+        <button onclick="navigateTo('donate'); closeMobileMenu();" class="w-full bg-brand-teal hover:bg-brand-tealDark text-white font-extrabold py-3 rounded-xl shadow-sm">تبرع الآن</button>
+      </div>
+    </aside>
+  </div>
+
+  <main class="flex-1">
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-view active max-w-7xl mx-auto px-4 py-8 sm:py-10 space-y-10">
+      <div class="hero-quran-frame rounded-[2rem] p-6 sm:p-10 lg:p-12 text-white grid lg:grid-cols-12 gap-8 items-center shadow-xl">
+        <div class="lg:col-span-7 space-y-4">
+          <span id="heroTermBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 text-brand-amber text-xs font-extrabold">
+            مجمع حلقات البراء بن مالك • الرياض
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-black leading-tight">
+            خَيرُكُم مَن تَعَلَّمَ <span class="text-brand-amber">القُرآنَ</span> وَعَلَّمَهُ
+          </h1>
+          <p class="text-sm sm:text-base text-white/85 max-w-2xl leading-relaxed">
+            حلقات يومية وبرامج قرآنية نوعية للناشئة والشباب بإشراف محفظين مجازين، مع متابعة دقيقة للحفظ والمراجعة وتحويل مباشر لنماذج التسجيل.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="navigateTo('join')" class="bg-brand-amber hover:bg-brand-amberDark text-brand-navy font-extrabold px-7 py-3 rounded-full shadow-lg">الانضمام إلينا</button>
+            <button onclick="navigateTo('about')" class="bg-white text-brand-navy hover:bg-brand-sand font-extrabold px-6 py-3 rounded-full">تعرف علينا ←</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl overflow-hidden border border-white/15 bg-white/10 backdrop-blur-sm p-3">
+            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#1e3044] flex items-center justify-center">
+              <img id="heroQuranImg" src="" alt="مصحف الحلقات على الرحل" class="w-full h-full object-cover hidden" />
+              <div id="heroPlaceholder" class="text-center p-6 space-y-2">
+                <div class="text-5xl">📖</div>
+                <div class="text-xs text-white/75 font-bold">يمكنك رفع صورة الواجهة من لوحة الإدارة</div>
+              </div>
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-4 text-right">
+                <div class="text-xs sm:text-sm font-extrabold text-brand-amber">منبر التلاوة والضبط • حلقات البراء بن مالك</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorative Divider -->
+      <div class="flex items-center justify-center gap-4 opacity-80">
+        <span class="h-px flex-1 bg-brand-navy/10"></span>
+        <span class="text-brand-amber text-xl font-black">✦</span>
+        <span class="h-px flex-1 bg-brand-navy/10"></span>
+      </div>
+
+      <!-- Stats -->
+      <div id="statsSection" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div class="space-y-1">
+            <span class="inline-block px-3 py-1 rounded-full pill-badge text-xs font-extrabold">أرقام وأثر</span>
+            <h2 id="statsTitle" class="text-2xl sm:text-3xl font-black text-brand-navy">الإحصاءات</h2>
+            <p id="statsSubtitle" class="text-xs sm:text-sm text-brand-navy/70 font-semibold">مؤشرات الأداء والحفظ والمراجعة في حلقات المجمع خلال الفصل الحالي.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 text-center">
+          <div class="soft-card rounded-2xl p-4 sm:p-5">
+            <div id="statFaces" data-target="14850" class="counter-val text-xl sm:text-3xl font-black text-brand-teal">0</div>
+            <div class="text-xs font-bold mt-1">الأوجه</div>
+          </div>
+          <div class="soft-card rounded-2xl p-4 sm:p-5">
+            <div id="statCircles" data-target="18" class="counter-val text-xl sm:text-3xl font-black text-brand-amber">0</div>
+            <div class="text-xs font-bold mt-1">الحلقات</div>
+          </div>
+          <div class="soft-card rounded-2xl p-4 sm:p-5">
+            <div id="statStudents" data-target="312" class="counter-val text-xl sm:text-3xl font-black text-brand-navy">0</div>
+            <div class="text-xs font-bold mt-1">الطلاب</div>
+          </div>
+          <div class="soft-card rounded-2xl p-4 sm:p-5">
+            <div id="statTeachers" data-target="22" class="counter-val text-xl sm:text-3xl font-black text-brand-amber">0</div>
+            <div class="text-xs font-bold mt-1">المعلمون</div>
+          </div>
+          <div class="soft-card rounded-2xl p-4 sm:p-5 col-span-2 sm:col-span-1">
+            <div id="statJuz" data-target="495" class="counter-val text-xl sm:text-3xl font-black text-brand-teal">0</div>
+            <div class="text-xs font-bold mt-1">الأجزاء</div>
+          </div>
+        </div>
+
+        <div class="soft-card rounded-3xl p-6">
+          <h3 class="text-base font-extrabold text-brand-navy mb-4">تطور إنجاز الأوجه خلال الفصل الدراسي</h3>
+          <div class="h-52 w-full"><canvas id="progressChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Home News Preview -->
+      <div id="homeNewsSection" class="space-y-4">
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full pill-badge text-xs font-extrabold">المركز الإعلامي</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-brand-navy mt-1">آخر أخبار المجمع</h2>
+          </div>
+          <button onclick="navigateTo('news')" class="text-xs sm:text-sm font-extrabold text-brand-teal hover:underline">عرض جميع الأخبار ←</button>
+        </div>
+        <div id="homeNewsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 items-start"></div>
+      </div>
+
+      <!-- Big Donate CTA Banner -->
+      <div class="donate-cta-banner rounded-[2rem] py-12 px-6 sm:px-10 text-center text-white shadow-xl space-y-4">
+        <h2 id="ctaBannerHeading" class="text-2xl sm:text-4xl font-black">صدقة جارية... ساهم في تحفيظ القرآن</h2>
+        <p id="ctaBannerSub" class="text-sm sm:text-base text-white/85 max-w-2xl mx-auto leading-relaxed">
+          تبرعك يسهم في كفالة حلقة، ودعم معلم، ودعم تعليم طلابنا.
+        </p>
+        <div class="pt-2">
+          <button onclick="navigateTo('donate')" id="ctaBannerBtn" class="inline-flex items-center gap-2 bg-white hover:bg-brand-sand text-brand-navy font-black text-sm sm:text-base px-8 py-3.5 rounded-full shadow-lg transition transform hover:scale-105">
+            <span>🤍</span>
+            <span>تبرع الآن</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: ABOUT -->
+    <section id="page-about" class="page-view max-w-7xl mx-auto px-4 py-10 space-y-8">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-4 py-1 rounded-full pill-badge text-xs font-extrabold">من نحن؟</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-brand-navy">رسالتنا ورؤيتنا</h2>
+        <p class="text-sm text-brand-navy/70 max-w-2xl mx-auto">نعمل على بناء بيئة قرآنية جاذبة تُخرّج حفظة متقنين يعيشون بالقرآن ويعملون به.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="soft-card rounded-3xl p-7 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-brand-teal/10 text-brand-teal flex items-center justify-center font-black text-xl">◎</div>
+          <h3 class="text-xl font-black text-brand-navy">رؤيتنا</h3>
+          <p id="visionText" class="text-sm text-brand-navy/75 leading-relaxed">أن نكون مجمعاً رائداً في تحفيظ القرآن الكريم وخدمة أهله في مدينة الرياض.</p>
+        </div>
+        <div class="soft-card rounded-3xl p-7 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-brand-amber/15 text-amber-700 flex items-center justify-center font-black text-xl">📖</div>
+          <h3 class="text-xl font-black text-brand-navy">رسالتنا</h3>
+          <p id="missionText" class="text-sm text-brand-navy/75 leading-relaxed">تقديم بيئة قرآنية متكاملة تعنى بحفظ كتاب الله وتلاوته وتعظيمه، عبر برامج نوعية وكوادر مؤهلة.</p>
+        </div>
+        <div class="soft-card rounded-3xl p-7 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-brand-navy/10 text-brand-navy flex items-center justify-center font-black text-xl">✦</div>
+          <h3 class="text-xl font-black text-brand-navy">قيمنا</h3>
+          <p id="valuesText" class="text-sm text-brand-navy/75 leading-relaxed">الإخلاص، الإتقان، الرحمة بالمتعلم، الشفافية، والعمل المؤسسي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: NEWS -->
+    <section id="page-news" class="page-view max-w-7xl mx-auto px-4 py-10 space-y-6">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-4 py-1 rounded-full pill-badge text-xs font-extrabold">المركز الإعلامي</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-brand-navy">أخبار المجمع</h2>
+        <p class="text-sm text-brand-navy/70">مستجدات الحلقات واللقاءات والبرامج القرآنية مع دعم مقاسات A4 بالطول والعرض ومرفقات PDF.</p>
+      </div>
+      <div id="newsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 items-start"></div>
+    </section>
+
+    <!-- PAGE 4: REPORTS -->
+    <section id="page-reports" class="page-view max-w-7xl mx-auto px-4 py-10 space-y-6">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-4 py-1 rounded-full pill-badge text-xs font-extrabold">التقارير</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-brand-navy">مركز التقارير والإنجاز</h2>
+        <p class="text-sm text-brand-navy/70">نلتزم بالشفافية الكاملة؛ اطلع على تقاريرنا الموسمية والبرامجية والسنوية وحمّل ملفات PDF.</p>
+      </div>
+      <div class="soft-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setReportFilter('الكل', this)" class="filter-chip active px-4 py-2 rounded-full border border-brand-navy/15 text-xs font-extrabold">الكل</button>
+          <button onclick="setReportFilter('موسمي', this)" class="filter-chip px-4 py-2 rounded-full border border-brand-navy/15 text-xs font-extrabold bg-white">موسمي</button>
+          <button onclick="setReportFilter('برامج', this)" class="filter-chip px-4 py-2 rounded-full border border-brand-navy/15 text-xs font-extrabold bg-white">برامج</button>
+          <button onclick="setReportFilter('سنوي', this)" class="filter-chip px-4 py-2 rounded-full border border-brand-navy/15 text-xs font-extrabold bg-white">سنوي</button>
+        </div>
+        <input id="reportSearchInput" oninput="renderReports()" placeholder="ابحث في التقارير..." class="lg:w-80 rounded-full border border-brand-navy/20 px-4 py-2.5 text-xs sm:text-sm font-bold bg-brand-sand" />
+      </div>
+      <div id="reportsGrid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- PAGE: JOIN -->
+    <section id="page-join" class="page-view max-w-4xl mx-auto px-4 py-12 space-y-8">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-4 py-1 rounded-full pill-badge text-xs font-extrabold">التسجيل في الحلقات</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-brand-navy">الانضمام إلينا</h2>
+        <p class="text-sm text-brand-navy/75 max-w-xl mx-auto">اختر الفترة المناسبة للانتقال مباشرة إلى نموذج Google Forms الرسمي.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-6">
+        <button onclick="openExternalForm('asr')" class="soft-card rounded-3xl p-8 text-right space-y-3 border-t-4 border-brand-amber">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-brand-amber/20 text-brand-amberDark font-black text-xl">☀️</div>
+          <h3 class="text-2xl font-black text-brand-navy">حلقات العصر</h3>
+          <p class="text-sm text-brand-navy/75 leading-relaxed">متابعة يومية للحفظ والمراجعة والتلقين خلال الفترة العصرية.</p>
+          <div class="pt-2 text-xs font-black text-brand-amberDark">فتح نموذج العصر مباشرة ←</div>
+        </button>
+        <button onclick="openExternalForm('maghrib')" class="soft-card rounded-3xl p-8 text-right space-y-3 border-t-4 border-brand-teal">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-brand-teal/15 text-brand-teal font-black text-xl">🌙</div>
+          <h3 class="text-2xl font-black text-brand-navy">حلقات المغرب</h3>
+          <p class="text-sm text-brand-navy/75 leading-relaxed">حلقات مسائية للضبط والإتقان والمراجعة لجميع المراحل.</p>
+          <div class="pt-2 text-xs font-black text-brand-teal">فتح نموذج المغرب مباشرة ←</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 7: DONATE -->
+    <section id="page-donate" class="page-view max-w-5xl mx-auto px-4 py-10 space-y-6">
+      <div class="text-center space-y-1">
+        <span class="inline-block px-4 py-1 rounded-full pill-badge text-xs font-extrabold">ساهم معنا</span>
+        <h2 id="donateHeading" class="text-2xl sm:text-4xl font-black text-brand-navy">ساهم في صدقة جارية</h2>
+        <p id="donateSubtext" class="text-sm text-brand-navy/75">اختر البند والقيمة أو عدد الأسهم لدعم الحلقات والمعلمين.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Donation Funds -->
+        <div id="donateFundsGrid" class="lg:col-span-7 space-y-3"></div>
+
+        <!-- Amount & Shares Card -->
+        <div class="lg:col-span-5 soft-card rounded-3xl p-6 space-y-5">
+          <div class="text-xs font-extrabold text-brand-navy/70">البند المختار: <span id="selectedFundLabel" class="text-brand-navy font-black">كفالة طالب</span></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="selectDonateAmount(50, this)" class="donate-chip py-3 rounded-xl border border-brand-navy/15 font-extrabold text-sm">50 ر.س</button>
+            <button type="button" onclick="selectDonateAmount(100, this)" class="donate-chip py-3 rounded-xl border border-brand-navy bg-brand-navy text-white font-extrabold text-sm">100 ر.س</button>
+            <button type="button" onclick="selectDonateAmount(300, this)" class="donate-chip py-3 rounded-xl border border-brand-navy/15 font-extrabold text-sm">300 ر.س</button>
+            <button type="button" onclick="selectDonateAmount(500, this)" class="donate-chip py-3 rounded-xl border border-brand-navy/15 font-extrabold text-sm">500 ر.س</button>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs font-extrabold text-brand-navy">عدد الأسهم</label>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="changeShares(-1)" class="h-11 w-11 rounded-xl border border-brand-navy/20 font-black text-lg hover:bg-brand-sand">-</button>
+              <input id="donateShares" type="number" value="1" min="1" oninput="updateDonateTotal()" class="w-20 text-center rounded-xl border border-brand-navy/20 py-2.5 font-black text-sm" />
+              <button type="button" onclick="changeShares(1)" class="h-11 w-11 rounded-xl border border-brand-navy/20 font-black text-lg hover:bg-brand-sand">+</button>
+              <input id="donateAmount" type="number" value="100" min="1" oninput="updateDonateTotal()" class="flex-1 rounded-xl border border-brand-navy/20 px-3 py-2.5 font-extrabold text-sm" />
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-brand-sand p-4 flex items-center justify-between text-sm font-black">
+            <span>الإجمالي</span>
+            <span id="donateTotalText" class="text-brand-navy">100 ر.س</span>
+          </div>
+
+          <button type="button" onclick="sendDonate()" id="donateCtaBtn" class="w-full py-3.5 rounded-xl bg-brand-navy hover:bg-brand-navyLight text-white font-extrabold">متابعة التبرع</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-auto bg-[#304b68] text-white">
+    <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-start text-right">
+      <div class="space-y-4">
+        <div id="footerLogoCard" onclick="handleSecretAdminTap()" class="inline-flex items-center justify-center bg-white rounded-2xl p-2 shadow-md cursor-default select-none h-20 w-20 overflow-hidden">
+          <img id="footerLogoImg" src="" alt="شعار المجمع" class="h-full w-full object-contain hidden" />
+          <svg id="footerLogoFallback" viewBox="0 0 120 120" class="h-full w-full" aria-hidden="true">
+            <path d="M26 22 L62 58 L92 28 L100 36 L68 68 L84 84 L84 102 L72 102 L72 88 L20 36 Z" fill="#25626c"/>
+            <path d="M22 62 L52 32 L60 40 L30 70 Z" fill="#ef8f04"/>
+            <path d="M32 76 L62 76 L62 98 L52 98 L52 86 L32 86 Z" fill="#25626c"/>
+          </svg>
+        </div>
+        <p id="footerAboutText" class="text-sm text-white/80 leading-relaxed max-w-xs">
+          مجمع حلقات البراء بن مالك لتحفيظ القرآن الكريم بالرياض. نبني جيلاً يحفظ كتاب الله ويعمل به.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="font-black text-base text-white">روابط سريعة</h4>
+        <ul class="space-y-2 text-sm text-white/80 font-bold">
+          <li><button onclick="navigateTo('home')" class="hover:text-brand-amber transition">الرئيسية</button></li>
+          <li><button onclick="navigateTo('about')" class="hover:text-brand-amber transition">من نحن؟</button></li>
+          <li><button onclick="navigateTo('news')" class="hover:text-brand-amber transition">الأخبار</button></li>
+          <li><button onclick="navigateTo('reports')" class="hover:text-brand-amber transition">التقارير</button></li>
+          <li><button onclick="navigateTo('join')" class="hover:text-brand-amber transition">الانضمام إلينا</button></li>
+          <li><button onclick="navigateTo('donate')" class="text-brand-amber hover:text-brand-amber transition">للتبرع</button></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="font-black text-base text-white">تواصل معنا</h4>
+        <ul class="space-y-2.5 text-sm text-white/85 font-bold">
+          <li class="flex items-center gap-2">
+            <span class="text-brand-amber">💬</span>
+            <a id="footerPhoneLink" href="https://wa.me/966560827289" target="_blank" rel="noopener noreferrer" dir="ltr" class="hover:text-brand-amber underline decoration-white/30 underline-offset-4 transition">+966 56 082 7289</a>
+          </li>
+          <li class="flex items-center gap-2"><span class="text-brand-amber">✉️</span><a id="footerEmailLink" href="mailto:info@albaraa.sa" class="hover:text-brand-amber transition">info@albaraa.sa</a></li>
+          <li class="flex items-center gap-2"><span class="text-brand-amber">📍</span><span id="footerAddress">الرياض — المملكة العربية السعودية</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-4 px-4 text-center text-xs text-white/60 flex flex-wrap items-center justify-center gap-2">
+      <span id="footerCopyright" class="cursor-default select-none">جميع الحقوق محفوظة © 1448هـ مجمع حلقات البراء بن مالك</span>
+      <span class="opacity-40">•</span>
+      <button type="button" onclick="openAdminStudio()" class="text-[11px] font-bold text-white/55 hover:text-brand-amber transition underline decoration-white/20 underline-offset-4">
+        لوحة التحكم
+      </button>
+    </div>
+  </footer>
+
+  <!-- FULL-SCREEN ADMIN STUDIO -->
+  <div id="adminStudio" class="hidden fixed inset-0 z-50 bg-brand-sand text-brand-navy flex flex-col overflow-y-auto">
+    <!-- ADMIN LOGIN GATE -->
+    <div id="adminLoginGate" class="flex-1 flex flex-col items-center justify-center px-4 py-10 relative">
+      <button type="button" onclick="closeAdminStudio()" aria-label="إغلاق" class="fixed top-5 left-5 h-10 w-10 rounded-full bg-white border border-brand-navy/15 text-brand-navy font-black shadow-sm hover:bg-brand-navy hover:text-white transition">
+        ✕
+      </button>
+
+      <div class="w-full max-w-md flex flex-col items-center">
+        <div class="mb-6 flex flex-col items-center text-center gap-2">
+          <div class="h-20 w-20 rounded-2xl bg-white shadow-md border border-brand-navy/10 flex items-center justify-center overflow-hidden p-2">
+            <img id="loginLogoImg" src="" alt="شعار مجمع البراء بن مالك" class="h-full w-full object-contain hidden" />
+            <svg id="loginLogoFallback" viewBox="0 0 120 120" class="h-full w-full" aria-hidden="true">
+              <path d="M26 22 L62 58 L92 28 L100 36 L68 68 L84 84 L84 102 L72 102 L72 88 L20 36 Z" fill="#25626c"/>
+              <path d="M22 62 L52 32 L60 40 L30 70 Z" fill="#ef8f04"/>
+              <path d="M32 76 L62 76 L62 98 L52 98 L52 86 L32 86 Z" fill="#25626c"/>
+            </svg>
+          </div>
+          <div id="loginOrgTitle" class="text-sm font-black text-brand-navy">مجمع حلقات البراء بن مالك</div>
+          <div class="text-[11px] font-bold text-brand-amberDark">لتحفيظ القرآن الكريم</div>
+        </div>
+
+        <div class="w-full bg-white rounded-3xl border border-brand-navy/10 shadow-[0_18px_45px_-18px_rgba(48,75,104,0.22)] p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-center gap-2 border-b border-brand-navy/10 pb-4">
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-brand-navy/10 text-brand-navy font-black text-sm">🛡</span>
+            <h3 class="text-lg sm:text-xl font-black text-brand-navy">تسجيل الدخول للوحة التحكم</h3>
+          </div>
+
+          <div id="adminLoginError" class="hidden rounded-xl bg-brand-plum/10 border border-brand-plum/25 text-brand-plum px-3.5 py-2.5 text-xs font-extrabold text-center">
+            بيانات الدخول غير صحيحة.
+          </div>
+
+          <form onsubmit="event.preventDefault(); loginAdmin();" class="space-y-4">
+            <div class="space-y-1.5 text-right">
+              <label for="admUser" class="block text-xs font-extrabold text-brand-navy">اسم المستخدم أو البريد</label>
+              <input id="admUser" autocomplete="username" class="w-full rounded-xl border border-brand-navy/20 bg-brand-sand/60 focus:bg-white focus:border-brand-navy focus:outline-none px-4 py-3 text-sm font-bold text-brand-navy transition" />
+            </div>
+
+            <div class="space-y-1.5 text-right">
+              <label for="admPass" class="block text-xs font-extrabold text-brand-navy">كلمة المرور</label>
+              <div class="relative">
+                <input id="admPass" type="password" autocomplete="current-password" class="w-full rounded-xl border border-brand-navy/20 bg-brand-sand/60 focus:bg-white focus:border-brand-navy focus:outline-none pl-14 pr-4 py-3 text-sm font-bold text-brand-navy transition" />
+                <button type="button" onclick="toggleAdminPassword()" class="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-extrabold text-brand-navy hover:text-brand-amberDark px-1.5 py-1 rounded-lg">
+                  <span id="togglePassLabel">إظهار</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-navy hover:bg-brand-navyLight text-white font-black text-sm shadow-md transition flex items-center justify-center gap-2">
+              <span>دخول</span>
+              <span>←</span>
+            </button>
+          </form>
+
+          <div class="pt-1 text-center">
+            <button type="button" onclick="closeAdminStudio()" class="text-xs font-extrabold text-brand-navy/65 hover:text-brand-navy transition">
+              العودة إلى الموقع
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminWorkspace" class="hidden flex-1 flex flex-col overflow-hidden bg-[#1d2e40] text-white">
+      <div class="h-16 bg-[#24394f] border-b border-white/10 px-4 sm:px-6 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-brand-amber text-brand-navy text-xs font-black">CMS PRO</span>
+          <span class="font-extrabold text-sm sm:text-base">منظومة إدارة مجمع البراء بن مالك</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="saveAllConfig()" class="px-4 py-2 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white text-xs font-extrabold">حفظ الكل ✓</button>
+          <button onclick="closeAdminStudio()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-extrabold">العودة للموقع</button>
+        </div>
+      </div>
+
+      <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+        <aside class="md:w-60 bg-[#1e3044] border-b md:border-b-0 md:border-l border-white/10 p-3 flex md:flex-col gap-1.5 overflow-x-auto">
+          <button onclick="switchStudioTab('brand')" data-stab="brand" class="admin-tab active px-4 py-2.5 rounded-xl text-xs font-extrabold text-right whitespace-nowrap">الهوية والإحصاءات</button>
+          <button onclick="switchStudioTab('pages')" data-stab="pages" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-extrabold text-right whitespace-nowrap">التبرع والبنود والفوتر</button>
+          <button onclick="switchStudioTab('news')" data-stab="news" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-extrabold text-right whitespace-nowrap">إدارة الأخبار</button>
+          <button onclick="switchStudioTab('reports')" data-stab="reports" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-extrabold text-right whitespace-nowrap">التقارير وملفات PDF</button>
+          <button onclick="switchStudioTab('regs')" data-stab="regs" class="admin-tab px-4 py-2.5 rounded-xl text-xs font-extrabold text-right whitespace-nowrap">الفورم والأمان والمزامنة</button>
+        </aside>
+
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 text-brand-navy">
+          <!-- TAB: BRAND & STATS -->
+          <div id="stab-brand" class="stab-panel bg-white rounded-3xl p-6 space-y-4">
+            <h4 class="font-black text-lg">الهوية، الشعارات، شريط الأخبار، والإحصاءات</h4>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-brand-sand space-y-2">
+                <label class="block text-xs font-extrabold">رفع الشعار المربع (فوتر / دخول)</label>
+                <input type="file" accept="image/*" onchange="handleFileUpload(event,'logoData')" class="text-xs w-full" />
+              </div>
+              <div class="p-4 rounded-2xl bg-brand-sand space-y-2">
+                <label class="block text-xs font-extrabold">رفع الشعار الطويل (الهيدر)</label>
+                <input type="file" accept="image/*" onchange="handleFileUpload(event,'longLogoData')" class="text-xs w-full" />
+              </div>
+              <div class="p-4 rounded-2xl bg-brand-sand space-y-2">
+                <label class="block text-xs font-extrabold">رفع صورة المصحف في الواجهة</label>
+                <input type="file" accept="image/*" onchange="handleFileUpload(event,'heroImageData')" class="text-xs w-full" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">اسم المجمع</label>
+                <input id="cfgOrgName" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm font-bold" />
+              </div>
+              <div class="flex items-end gap-3">
+                <div class="flex-1">
+                  <label class="block text-xs font-bold mb-1">نص شريط الأخبار المتحرك</label>
+                  <input id="cfgAnnouncement" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm font-bold" />
+                </div>
+                <label class="inline-flex items-center gap-2 bg-brand-sand px-3 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer">
+                  <input id="cfgShowAnnouncement" type="checkbox" checked />
+                  <span>إظهار</span>
+                </label>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">عنوان قسم الإحصاءات</label>
+                <input id="cfgStatsTitle" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">العنوان الثانوي للإحصاءات</label>
+                <input id="cfgStatsSubtitle" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div><label class="block text-xs font-bold mb-1">الأوجه</label><input id="cfgFaces" type="number" class="w-full rounded-xl border border-brand-navy/15 p-2 text-sm font-bold" /></div>
+              <div><label class="block text-xs font-bold mb-1">الحلقات</label><input id="cfgCircles" type="number" class="w-full rounded-xl border border-brand-navy/15 p-2 text-sm font-bold" /></div>
+              <div><label class="block text-xs font-bold mb-1">الطلاب</label><input id="cfgStudents" type="number" class="w-full rounded-xl border border-brand-navy/15 p-2 text-sm font-bold" /></div>
+              <div><label class="block text-xs font-bold mb-1">المعلمون</label><input id="cfgTeachers" type="number" class="w-full rounded-xl border border-brand-navy/15 p-2 text-sm font-bold" /></div>
+              <div><label class="block text-xs font-bold mb-1">الأجزاء</label><input id="cfgJuz" type="number" class="w-full rounded-xl border border-brand-navy/15 p-2 text-sm font-bold" /></div>
+            </div>
+          </div>
+
+          <!-- TAB: PAGES & FOOTER & DONATE FUNDS -->
+          <div id="stab-pages" class="stab-panel hidden bg-white rounded-3xl p-6 space-y-5">
+            <h4 class="font-black text-lg">نصوص من نحن والتبرع والفوتر</h4>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="block text-xs font-bold mb-1">الرؤية</label><textarea id="cfgVision" rows="2" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm"></textarea></div>
+              <div><label class="block text-xs font-bold mb-1">الرسالة</label><textarea id="cfgMission" rows="2" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm"></textarea></div>
+              <div><label class="block text-xs font-bold mb-1">القيم</label><textarea id="cfgValues" rows="2" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm"></textarea></div>
+              <div><label class="block text-xs font-bold mb-1">رابط التبرع (إحسان أو منصة دفع)</label><input id="cfgDonateUrl" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm" dir="ltr" /></div>
+              <div><label class="block text-xs font-bold mb-1">رقم الواتساب (دولي بدون +)</label><input id="cfgPhone" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm" dir="ltr" /></div>
+              <div><label class="block text-xs font-bold mb-1">البريد الإلكتروني</label><input id="cfgEmail" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm" dir="ltr" /></div>
+              <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1">العنوان</label><input id="cfgAddress" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm" /></div>
+            </div>
+
+            <div class="border-t border-brand-navy/10 pt-4 space-y-3">
+              <h5 class="font-black text-sm">إدارة بنود التبرع</h5>
+              <div class="grid sm:grid-cols-3 gap-2 bg-brand-sand p-3 rounded-2xl">
+                <input id="newFundTitle" placeholder="اسم البند (مثال: كفالة طالب)" class="rounded-xl border border-brand-navy/15 p-2 text-xs font-bold" />
+                <input id="newFundDesc" placeholder="وصف مختصر للبند" class="rounded-xl border border-brand-navy/15 p-2 text-xs" />
+                <div class="flex gap-2">
+                  <input id="newFundPrice" type="number" placeholder="سعر السهم" class="w-24 rounded-xl border border-brand-navy/15 p-2 text-xs font-bold" />
+                  <button type="button" onclick="addDonateFund()" class="flex-1 bg-brand-teal text-white rounded-xl text-xs font-extrabold">إضافة</button>
+                </div>
+              </div>
+              <div id="adminFundsList" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- TAB: NEWS -->
+          <div id="stab-news" class="stab-panel hidden bg-white rounded-3xl p-6 space-y-4">
+            <h4 class="font-black text-lg">إضافة خبر جديد (رفع صورة + ملف PDF)</h4>
+            <div class="grid sm:grid-cols-2 gap-3 bg-brand-sand p-4 rounded-2xl">
+              <input id="newNewsTitle" placeholder="عنوان الخبر" class="rounded-xl border border-brand-navy/15 p-2.5 text-sm font-bold" />
+              <input id="newNewsDate" placeholder="التاريخ (مثال: 1448/01/15)" class="rounded-xl border border-brand-navy/15 p-2.5 text-sm" />
+              <select id="newNewsRatio" class="rounded-xl border border-brand-navy/15 p-2.5 text-sm font-bold">
+                <option value="news-media-a4-landscape">A4 عرضي</option>
+                <option value="news-media-a4-portrait">A4 طولي</option>
+                <option value="news-media-square">مربع 1:1</option>
+                <option value="news-media-video">عرض فيديو 16:10</option>
+              </select>
+              <div class="bg-white rounded-xl border border-brand-navy/15 p-2 text-xs">
+                <label class="font-bold block mb-1">رفع صورة الخبر</label>
+                <input id="newNewsImgFile" type="file" accept="image/*" onchange="handleNewsImageUpload(event)" class="w-full" />
+              </div>
+              <div class="sm:col-span-2 bg-white rounded-xl border border-brand-navy/15 p-2 text-xs">
+                <label class="font-bold block mb-1">إرفاق ملف PDF للخبر (ليتمكن الزائر من تحميله)</label>
+                <input id="newNewsPdfFile" type="file" accept="application/pdf" onchange="handleNewsPdfUpload(event)" class="w-full" />
+                <span id="newNewsPdfName" class="text-brand-teal font-bold"></span>
+              </div>
+              <textarea id="newNewsBody" rows="2" placeholder="تفاصيل الخبر..." class="sm:col-span-2 rounded-xl border border-brand-navy/15 p-2.5 text-sm"></textarea>
+              <button onclick="addNewsItem()" class="sm:col-span-2 bg-brand-teal text-white font-extrabold py-2.5 rounded-xl">إضافة الخبر</button>
+            </div>
+            <div id="adminNewsList" class="space-y-2"></div>
+          </div>
+
+          <!-- TAB: REPORTS -->
+          <div id="stab-reports" class="stab-panel hidden bg-white rounded-3xl p-6 space-y-4">
+            <h4 class="font-black text-lg">إضافة تقرير جديد (رفع ملف PDF)</h4>
+            <div class="grid sm:grid-cols-2 gap-3 bg-brand-sand p-4 rounded-2xl">
+              <input id="newRepTitle" placeholder="عنوان التقرير" class="rounded-xl border border-brand-navy/15 p-2.5 text-sm font-bold" />
+              <select id="newRepCat" class="rounded-xl border border-brand-navy/15 p-2.5 text-sm font-bold">
+                <option value="موسمي">موسمي</option>
+                <option value="برامج">برامج</option>
+                <option value="سنوي">سنوي</option>
+              </select>
+              <input id="newRepDate" placeholder="التاريخ (مثال: 1448هـ)" class="rounded-xl border border-brand-navy/15 p-2.5 text-sm" />
+              <div class="bg-white rounded-xl border border-brand-navy/15 p-2 text-xs">
+                <label class="font-bold block mb-1">رفع ملف PDF للتقرير</label>
+                <input id="newRepPdfFile" type="file" accept="application/pdf" onchange="handleReportPdfUpload(event)" class="w-full" />
+                <span id="newRepPdfName" class="text-brand-teal font-bold"></span>
+              </div>
+              <textarea id="newRepDesc" rows="2" placeholder="وصف مختصر للتقرير..." class="sm:col-span-2 rounded-xl border border-brand-navy/15 p-2.5 text-sm"></textarea>
+              <button onclick="addReportItem()" class="sm:col-span-2 bg-brand-teal text-white font-extrabold py-2.5 rounded-xl">إضافة التقرير</button>
+            </div>
+            <div id="adminReportsList" class="space-y-2"></div>
+          </div>
+
+          <!-- TAB: REGS & SECURITY & SYNC -->
+          <div id="stab-regs" class="stab-panel hidden bg-white rounded-3xl p-6 space-y-5">
+            <h4 class="font-black text-lg">روابط نماذج التسجيل والأمان والمزامنة بين الأجهزة</h4>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="block text-xs font-bold mb-1">رابط Google Forms لحلقات العصر</label><input id="cfgAsrUrl" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm" dir="ltr" /></div>
+              <div><label class="block text-xs font-bold mb-1">رابط Google Forms لحلقات المغرب</label><input id="cfgMaghribUrl" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm" dir="ltr" /></div>
+              <div><label class="block text-xs font-bold mb-1">اسم مستخدم الإدارة</label><input id="cfgAdminUser" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm" dir="ltr" /></div>
+              <div><label class="block text-xs font-bold mb-1">كلمة مرور الإدارة</label><input id="cfgAdminPass" type="password" class="w-full rounded-xl border border-brand-navy/15 p-2.5 text-sm" dir="ltr" /></div>
+            </div>
+
+            <div class="border-t border-brand-navy/10 pt-4 flex flex-wrap gap-3">
+              <button type="button" onclick="exportConfigJson()" class="px-4 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-extrabold">تصدير نسخة JSON</button>
+              <label class="px-4 py-2.5 rounded-xl bg-brand-sand border border-brand-navy/20 text-xs font-extrabold cursor-pointer">
+                استيراد نسخة JSON
+                <input type="file" accept="application/json" onchange="importConfigJson(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="resetDefaultConfig()" class="px-4 py-2.5 rounded-xl bg-brand-plum/10 text-brand-plum text-xs font-extrabold">إعادة ضبط الافتراضي (123456)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-brand-navy text-white text-xs sm:text-sm font-extrabold px-5 py-3 rounded-full shadow-2xl"></div>
+
+  <script>
+    const DEFAULT_CONFIG = {
+      orgName: "مجمع حلقات البراء بن مالك",
+      announcement: "مرحباً بكم في مجمع حلقات البراء بن مالك — التسجيل مفتوح لحلقات العصر والمغرب.",
+      showAnnouncement: true,
+      statsTitle: "الإحصاءات",
+      statsSubtitle: "مؤشرات الأداء والحفظ والمراجعة في حلقات المجمع خلال الفصل الحالي.",
+      faces: 14850,
+      circles: 18,
+      students: 312,
+      teachers: 22,
+      juz: 495,
+      vision: "أن نكون مجمعاً رائداً في تحفيظ القرآن الكريم وخدمة أهله في مدينة الرياض.",
+      mission: "تقديم بيئة قرآنية متكاملة تعنى بحفظ كتاب الله وتلاوته وتعظيمه، عبر برامج نوعية وكوادر مؤهلة.",
+      values: "الإخلاص، الإتقان، الرحمة بالمتعلم، الشفافية، والعمل المؤسسي.",
+      donateUrl: "",
+      phone: "966560827289",
+      email: "info@albaraa.sa",
+      address: "الرياض — المملكة العربية السعودية",
+      asrUrl: "https://docs.google.com/forms/",
+      maghribUrl: "https://docs.google.com/forms/",
+      adminUser: "admin",
+      adminPass: "123456",
+      logoData: "",
+      longLogoData: "",
+      heroImageData: "",
+      donateFunds: [
+        { id: 1, title: "كفالة طالب", desc: "180 ريال شهرياً تكفل تعليم طالب في حلقة قرآنية.", price: 180 },
+        { id: 2, title: "دعم معلم", desc: "مكافأة محفظ لشهر كامل تصل إلى 1200 ريال.", price: 1200 },
+        { id: 3, title: "وقف الحلقات", desc: "سهم وقفي دائم يعود ريعه على حلقات المجمع.", price: 100 }
+      ],
+      news: [
+        {
+          id: 1,
+          title: "انطلاق الفصل الدراسي الجديد لحلقات العصر والمغرب",
+          date: "1448/01/10",
+          body: "نرحب بطلابنا الكرام وأولياء أمورهم مع بداية الفصل الدراسي الجديد سائلين الله التوفيق والسداد.",
+          ratio: "news-media-a4-landscape",
+          image: "",
+          pdfData: "",
+          pdfName: ""
+        },
+        {
+          id: 2,
+          title: "تكريم الطلاب المتميزين في مسابقة الحفظ والمراجعة",
+          date: "1448/01/18",
+          body: "أقام المجمع حفله التكريمي لتكريم أكثر من 40 طالباً أتموا خططهم المقررة بإتقان.",
+          ratio: "news-media-video",
+          image: "",
+          pdfData: "",
+          pdfName: ""
+        }
+      ],
+      reports: [
+        {
+          id: 1,
+          title: "التقرير الفصلي لإنجاز الحلقات",
+          category: "موسمي",
+          date: "1448هـ",
+          desc: "ملخص إحصائي لعدد الأوجه المحفوظة والمراجعة ونسب الحضور.",
+          url: "#",
+          pdfName: ""
+        },
+        {
+          id: 2,
+          title: "التقرير السنوي الشامل للمجمع",
+          category: "سنوي",
+          date: "1447هـ",
+          desc: "استعراض للبرامج والمبادرات والأنشطة المصاحبة خلال العام الماضي.",
+          url: "#",
+          pdfName: ""
+        }
+      ]
+    };
+
+    let config = loadConfig();
+    let activeReportFilter = "الكل";
+    let selectedFund = (config.donateFunds && config.donateFunds[0]) ? config.donateFunds[0].title : "كفالة طالب";
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+    let progressChartInstance = null;
+    let draftNewsImage = "";
+    let draftNewsPdf = "";
+    let draftNewsPdfName = "";
+    let draftReportPdf = "";
+    let draftReportPdfName = "";
+
+    function loadConfig() {
+      try {
+        const saved = localStorage.getItem("albaraa_site_config");
+        if (saved) return { ...DEFAULT_CONFIG, ...JSON.parse(saved) };
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    }
+
+    function saveConfigToStorage() {
+      try {
+        localStorage.setItem("albaraa_site_config", JSON.stringify(config));
+      } catch (e) {
+        showToast("تنبيه: حجم الملفات أو الصور قد يتجاوز سعة التخزين المحلي.");
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
+      const target = document.getElementById("page-" + pageId);
+      if (target) target.classList.add("active");
+      document.querySelectorAll("[data-nav]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-nav") === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileDrawer").classList.toggle("hidden");
+    }
+    function closeMobileMenu() {
+      document.getElementById("mobileDrawer").classList.add("hidden");
+    }
+
+    function openExternalForm(period) {
+      const url = period === "asr" ? config.asrUrl : config.maghribUrl;
+      if (url && url.startsWith("http")) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      } else {
+        showToast("لم يتم تحديد رابط النموذج بعد من لوحة الإدارة.");
+      }
+    }
+
+    function renderDonateFunds() {
+      const grid = document.getElementById("donateFundsGrid");
+      const funds = config.donateFunds || [];
+      if (!funds.length) {
+        grid.innerHTML = `<div class="soft-card rounded-3xl p-6 text-sm text-brand-navy/70">لا توجد بنود تبرع حالياً.</div>`;
+        return;
+      }
+      if (!funds.some(f => f.title === selectedFund)) selectedFund = funds[0].title;
+      document.getElementById("selectedFundLabel").textContent = selectedFund;
+
+      grid.innerHTML = funds.map(f => {
+        const active = f.title === selectedFund;
+        return `
+          <button type="button" onclick="selectDonateFund('${f.title.replace(/'/g, "\\'")}', ${Number(f.price) || 100})"
+            class="w-full text-right soft-card rounded-3xl p-5 flex items-start justify-between gap-4 ${active ? 'ring-2 ring-brand-navy' : ''}">
+            <div class="space-y-1">
+              <div class="text-base sm:text-lg font-black text-brand-navy">${f.title}</div>
+              <div class="text-xs sm:text-sm text-brand-navy/75 leading-relaxed">${f.desc || ''}</div>
+            </div>
+            <span class="px-3 py-1 rounded-full pill-badge text-xs font-black shrink-0">${Number(f.price) || 100} ر.س</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectDonateFund(title, price) {
+      selectedFund = title;
+      document.getElementById("selectedFundLabel").textContent = title;
+      document.getElementById("donateAmount").value = price;
+      updateDonateTotal();
+      renderDonateFunds();
+    }
+
+    function selectDonateAmount(val, btn) {
+      document.getElementById("donateAmount").value = val;
+      document.querySelectorAll(".donate-chip").forEach(b => {
+        b.classList.remove("border-brand-navy", "bg-brand-navy", "text-white");
+        b.classList.add("border-brand-navy/15");
+      });
+      btn.classList.remove("border-brand-navy/15");
+      btn.classList.add("border-brand-navy", "bg-brand-navy", "text-white");
+      updateDonateTotal();
+    }
+
+    function changeShares(delta) {
+      const el = document.getElementById("donateShares");
+      const next = Math.max(1, (Number(el.value) || 1) + delta);
+      el.value = next;
+      updateDonateTotal();
+    }
+
+    function updateDonateTotal() {
+      const shares = Math.max(1, Number(document.getElementById("donateShares")?.value) || 1);
+      const amt = Math.max(1, Number(document.getElementById("donateAmount")?.value) || 100);
+      document.getElementById("donateTotalText").textContent = `${(shares * amt).toLocaleString("en-US")} ر.س`;
+    }
+
+    function sendDonate() {
+      const shares = Math.max(1, Number(document.getElementById("donateShares")?.value) || 1);
+      const amt = Math.max(1, Number(document.getElementById("donateAmount")?.value) || 100);
+      const total = shares * amt;
+      if (config.donateUrl && config.donateUrl.startsWith("http")) {
+        window.open(config.donateUrl, "_blank", "noopener,noreferrer");
+      } else {
+        const msg = encodeURIComponent(`السلام عليكم، أرغب بالمساهمة في بند (${selectedFund}) بعدد ${shares} سهم بإجمالي ${total} ريال لمجمع حلقات البراء بن مالك.`);
+        window.open(`https://wa.me/${config.phone}?text=${msg}`, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function applyConfigToUI() {
+      document.getElementById("headerOrgName").textContent = config.orgName;
+      document.getElementById("loginOrgTitle").textContent = config.orgName;
+      document.getElementById("announcementText").textContent = config.announcement;
+      document.getElementById("announcementTextDup").textContent = config.announcement;
+      document.getElementById("announcementBar").classList.toggle("hidden", config.showAnnouncement === false);
+
+      document.getElementById("statsTitle").textContent = config.statsTitle;
+      document.getElementById("statsSubtitle").textContent = config.statsSubtitle;
+      document.getElementById("visionText").textContent = config.vision;
+      document.getElementById("missionText").textContent = config.mission;
+      document.getElementById("valuesText").textContent = config.values;
+      document.getElementById("footerAddress").textContent = config.address;
+
+      const phoneLink = document.getElementById("footerPhoneLink");
+      phoneLink.href = `https://wa.me/${config.phone}`;
+      phoneLink.textContent = "+" + config.phone;
+
+      const emailLink = document.getElementById("footerEmailLink");
+      emailLink.href = `mailto:${config.email}`;
+      emailLink.textContent = config.email;
+
+      if (config.longLogoData) {
+        const longImg = document.getElementById("headerLongLogoImg");
+        longImg.src = config.longLogoData;
+        longImg.classList.remove("hidden");
+        document.getElementById("headerLongLogoFallback").classList.add("hidden");
+      }
+
+      if (config.logoData) {
+        const fImg = document.getElementById("footerLogoImg");
+        fImg.src = config.logoData;
+        fImg.classList.remove("hidden");
+        document.getElementById("footerLogoFallback").classList.add("hidden");
+
+        const lImg = document.getElementById("loginLogoImg");
+        lImg.src = config.logoData;
+        lImg.classList.remove("hidden");
+        document.getElementById("loginLogoFallback").classList.add("hidden");
+      }
+
+      if (config.heroImageData) {
+        const heroImg = document.getElementById("heroQuranImg");
+        heroImg.src = config.heroImageData;
+        heroImg.classList.remove("hidden");
+        document.getElementById("heroPlaceholder").classList.add("hidden");
+      }
+
+      document.getElementById("statFaces").dataset.target = config.faces;
+      document.getElementById("statCircles").dataset.target = config.circles;
+      document.getElementById("statStudents").dataset.target = config.students;
+      document.getElementById("statTeachers").dataset.target = config.teachers;
+      document.getElementById("statJuz").dataset.target = config.juz;
+
+      if (!statsAnimatedOnce) {
+        setupStatsObserver();
+      } else {
+        animateCounters();
+      }
+      renderDonateFunds();
+      updateDonateTotal();
+      renderNews();
+      renderReports();
+      renderChart();
+    }
+
+    function animateCounters() {
+      const counters = document.querySelectorAll(".counter-val");
+      const duration = 1800;
+      counters.forEach(el => {
+        const target = parseInt(el.dataset.target || "0", 10);
+        const startTime = performance.now();
+        el.textContent = "0";
+        function update(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(eased * target);
+          el.textContent = current.toLocaleString("en-US");
+          if (progress < 1) requestAnimationFrame(update);
+          else el.textContent = target.toLocaleString("en-US");
+        }
+        requestAnimationFrame(update);
+      });
+    }
+
+    let statsAnimatedOnce = false;
+    function setupStatsObserver() {
+      const statsEl = document.getElementById("statsSection");
+      if (!statsEl || typeof IntersectionObserver === "undefined") {
+        animateCounters();
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !statsAnimatedOnce) {
+            statsAnimatedOnce = true;
+            animateCounters();
+          }
+        });
+      }, { threshold: 0.25 });
+      observer.observe(statsEl);
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById("progressChart");
+      if (!ctx) return;
+      if (progressChartInstance) progressChartInstance.destroy();
+      progressChartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: ["الأسبوع 1", "الأسبوع 2", "الأسبوع 3", "الأسبوع 4", "الأسبوع 5", "الأسبوع 6"],
+          datasets: [{
+            label: "الأوجه المنجزة",
+            data: [1800, 3900, 6200, 8800, 11700, Number(config.faces) || 14850],
+            borderColor: "#25626c",
+            backgroundColor: "rgba(37, 98, 108, 0.12)",
+            fill: true,
+            tension: 0.35,
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    function createNewsCard(item) {
+      const imgBlock = item.image
+        ? `<div class="${item.ratio || 'news-media-video'} w-full overflow-hidden rounded-2xl bg-brand-sand"><img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" /></div>`
+        : `<div class="news-media-video w-full rounded-2xl bg-gradient-to-br from-brand-teal/15 to-brand-amber/15 flex items-center justify-center text-4xl">📰</div>`;
+      const pdfBtn = item.pdfData
+        ? `<a href="${item.pdfData}" download="${item.pdfName || 'news.pdf'}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-teal hover:bg-brand-tealDark text-white text-xs font-extrabold">تحميل PDF ↙</a>`
+        : "";
+      return `
+        <article class="soft-card rounded-3xl p-4 space-y-3">
+          ${imgBlock}
+          <div class="flex items-center justify-between text-xs font-bold text-brand-amberDark">
+            <span>${item.date || ""}</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-black text-brand-navy leading-snug">${item.title}</h3>
+          <p class="text-xs sm:text-sm text-brand-navy/75 leading-relaxed">${item.body}</p>
+          ${pdfBtn ? `<div class="pt-1">${pdfBtn}</div>` : ""}
+        </article>
+      `;
+    }
+
+    function renderNews() {
+      const homeGrid = document.getElementById("homeNewsGrid");
+      const allGrid = document.getElementById("newsGrid");
+      const items = config.news || [];
+      homeGrid.innerHTML = items.slice(0, 3).map(createNewsCard).join("") || `<p class="text-sm text-brand-navy/60">لا توجد أخبار حالياً.</p>`;
+      allGrid.innerHTML = items.map(createNewsCard).join("") || `<p class="text-sm text-brand-navy/60">لا توجد أخبار حالياً.</p>`;
+    }
+
+    function setReportFilter(cat, btn) {
+      activeReportFilter = cat;
+      document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active", "bg-white"));
+      btn.classList.add("active");
+      renderReports();
+    }
+
+    function renderReports() {
+      const q = (document.getElementById("reportSearchInput")?.value || "").trim();
+      const grid = document.getElementById("reportsGrid");
+      const filtered = (config.reports || []).filter(r => {
+        const matchCat = activeReportFilter === "الكل" || r.category === activeReportFilter;
+        const matchQ = !q || r.title.includes(q) || r.desc.includes(q);
+        return matchCat && matchQ;
+      });
+      grid.innerHTML = filtered.map(r => {
+        const href = r.url || "#";
+        const dlAttr = href.startsWith("data:application/pdf") ? `download="${r.pdfName || 'report.pdf'}"` : `target="_blank" rel="noopener noreferrer"`;
+        return `
+          <div class="soft-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full pill-badge text-xs font-extrabold">${r.category}</span>
+                <span class="text-xs font-bold text-brand-navy/60">${r.date}</span>
+              </div>
+              <h3 class="text-lg font-black text-brand-navy">${r.title}</h3>
+              <p class="text-sm text-brand-navy/75 leading-relaxed">${r.desc}</p>
+            </div>
+            <div>
+              <a href="${href}" ${dlAttr} class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-teal hover:bg-brand-tealDark text-white text-xs font-extrabold">تحميل التقرير PDF ↙</a>
+            </div>
+          </div>
+        `;
+      }).join("") || `<p class="text-sm text-brand-navy/60">لا توجد تقارير مطابقة للبحث.</p>`;
+    }
+
+    // ADMIN STUDIO
+    function handleSecretAdminTap() {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        openAdminStudio();
+      } else {
+        secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1200);
+      }
+    }
+
+    function openAdminStudio() {
+      const err = document.getElementById("adminLoginError");
+      if (err) err.classList.add("hidden");
+      document.getElementById("adminStudio").classList.remove("hidden");
+    }
+
+    function closeAdminStudio() {
+      document.getElementById("adminStudio").classList.add("hidden");
+    }
+
+    function toggleAdminPassword() {
+      const passInput = document.getElementById("admPass");
+      const label = document.getElementById("togglePassLabel");
+      if (!passInput || !label) return;
+      const isHidden = passInput.type === "password";
+      passInput.type = isHidden ? "text" : "password";
+      label.textContent = isHidden ? "إخفاء" : "إظهار";
+    }
+
+    function loginAdmin() {
+      const u = document.getElementById("admUser").value.trim();
+      const p = document.getElementById("admPass").value;
+      const err = document.getElementById("adminLoginError");
+      if (u === config.adminUser && p === config.adminPass) {
+        if (err) err.classList.add("hidden");
+        document.getElementById("adminLoginGate").classList.add("hidden");
+        document.getElementById("adminWorkspace").classList.remove("hidden");
+        populateAdminFields();
+      } else {
+        if (err) err.classList.remove("hidden");
+        showToast("اسم المستخدم أو كلمة المرور غير صحيحة.");
+      }
+    }
+
+    function switchStudioTab(tabId) {
+      document.querySelectorAll(".stab-panel").forEach(el => el.classList.add("hidden"));
+      document.getElementById("stab-" + tabId).classList.remove("hidden");
+      document.querySelectorAll("[data-stab]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-stab") === tabId);
+      });
+    }
+
+    function populateAdminFields() {
+      document.getElementById("cfgOrgName").value = config.orgName;
+      document.getElementById("cfgAnnouncement").value = config.announcement;
+      document.getElementById("cfgShowAnnouncement").checked = config.showAnnouncement !== false;
+      document.getElementById("cfgStatsTitle").value = config.statsTitle;
+      document.getElementById("cfgStatsSubtitle").value = config.statsSubtitle;
+      document.getElementById("cfgFaces").value = config.faces;
+      document.getElementById("cfgCircles").value = config.circles;
+      document.getElementById("cfgStudents").value = config.students;
+      document.getElementById("cfgTeachers").value = config.teachers;
+      document.getElementById("cfgJuz").value = config.juz;
+      document.getElementById("cfgVision").value = config.vision;
+      document.getElementById("cfgMission").value = config.mission;
+      document.getElementById("cfgValues").value = config.values;
+      document.getElementById("cfgDonateUrl").value = config.donateUrl;
+      document.getElementById("cfgPhone").value = config.phone;
+      document.getElementById("cfgEmail").value = config.email;
+      document.getElementById("cfgAddress").value = config.address;
+      document.getElementById("cfgAsrUrl").value = config.asrUrl;
+      document.getElementById("cfgMaghribUrl").value = config.maghribUrl;
+      document.getElementById("cfgAdminUser").value = config.adminUser;
+      document.getElementById("cfgAdminPass").value = config.adminPass;
+      renderAdminLists();
+    }
+
+    function saveAllConfig() {
+      config.orgName = document.getElementById("cfgOrgName").value;
+      config.announcement = document.getElementById("cfgAnnouncement").value;
+      config.showAnnouncement = document.getElementById("cfgShowAnnouncement").checked;
+      config.statsTitle = document.getElementById("cfgStatsTitle").value;
+      config.statsSubtitle = document.getElementById("cfgStatsSubtitle").value;
+      config.faces = Number(document.getElementById("cfgFaces").value) || 0;
+      config.circles = Number(document.getElementById("cfgCircles").value) || 0;
+      config.students = Number(document.getElementById("cfgStudents").value) || 0;
+      config.teachers = Number(document.getElementById("cfgTeachers").value) || 0;
+      config.juz = Number(document.getElementById("cfgJuz").value) || 0;
+      config.vision = document.getElementById("cfgVision").value;
+      config.mission = document.getElementById("cfgMission").value;
+      config.values = document.getElementById("cfgValues").value;
+      config.donateUrl = document.getElementById("cfgDonateUrl").value.trim();
+      config.phone = document.getElementById("cfgPhone").value.trim();
+      config.email = document.getElementById("cfgEmail").value.trim();
+      config.address = document.getElementById("cfgAddress").value;
+      config.asrUrl = document.getElementById("cfgAsrUrl").value.trim();
+      config.maghribUrl = document.getElementById("cfgMaghribUrl").value.trim();
+      config.adminUser = document.getElementById("cfgAdminUser").value.trim() || "admin";
+      config.adminPass = document.getElementById("cfgAdminPass").value || "123456";
+
+      saveConfigToStorage();
+      applyConfigToUI();
+      showToast("تم حفظ جميع التعديلات وتحديث الموقع ✓");
+    }
+
+    function handleFileUpload(e, key) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        config[key] = reader.result;
+        showToast("تم تحميل الملف. اضغط (حفظ الكل) لتطبيقه.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleNewsImageUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { draftNewsImage = reader.result; showToast("تم إرفاق صورة الخبر."); };
+      reader.readAsDataURL(file);
+    }
+
+    function handleNewsPdfUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      draftNewsPdfName = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        draftNewsPdf = reader.result;
+        document.getElementById("newNewsPdfName").textContent = "مرفق: " + file.name;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleReportPdfUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      draftReportPdfName = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        draftReportPdf = reader.result;
+        document.getElementById("newRepPdfName").textContent = "مرفق: " + file.name;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addNewsItem() {
+      const title = document.getElementById("newNewsTitle").value.trim();
+      if (!title) return showToast("اكتب عنوان الخبر أولاً.");
+      config.news.unshift({
+        id: Date.now(),
+        title,
+        date: document.getElementById("newNewsDate").value.trim() || "1448هـ",
+        ratio: document.getElementById("newNewsRatio").value,
+        image: draftNewsImage,
+        pdfData: draftNewsPdf,
+        pdfName: draftNewsPdfName,
+        body: document.getElementById("newNewsBody").value.trim()
+      });
+      draftNewsImage = "";
+      draftNewsPdf = "";
+      draftNewsPdfName = "";
+      document.getElementById("newNewsTitle").value = "";
+      document.getElementById("newNewsBody").value = "";
+      document.getElementById("newNewsImgFile").value = "";
+      document.getElementById("newNewsPdfFile").value = "";
+      document.getElementById("newNewsPdfName").textContent = "";
+      renderAdminLists();
+      showToast("تمت إضافة الخبر. اضغط (حفظ الكل).");
+    }
+
+    function deleteNews(id) {
+      config.news = config.news.filter(n => n.id !== id);
+      renderAdminLists();
+    }
+
+    function addReportItem() {
+      const title = document.getElementById("newRepTitle").value.trim();
+      if (!title) return showToast("اكتب عنوان التقرير أولاً.");
+      config.reports.unshift({
+        id: Date.now(),
+        title,
+        category: document.getElementById("newRepCat").value,
+        date: document.getElementById("newRepDate").value.trim() || "1448هـ",
+        url: draftReportPdf || "#",
+        pdfName: draftReportPdfName,
+        desc: document.getElementById("newRepDesc").value.trim()
+      });
+      draftReportPdf = "";
+      draftReportPdfName = "";
+      document.getElementById("newRepTitle").value = "";
+      document.getElementById("newRepDesc").value = "";
+      document.getElementById("newRepPdfFile").value = "";
+      document.getElementById("newRepPdfName").textContent = "";
+      renderAdminLists();
+      showToast("تمت إضافة التقرير. اضغط (حفظ الكل).");
+    }
+
+    function deleteReport(id) {
+      config.reports = config.reports.filter(r => r.id !== id);
+      renderAdminLists();
+    }
+
+    function addDonateFund() {
+      const title = document.getElementById("newFundTitle").value.trim();
+      if (!title) return showToast("اكتب اسم البند أولاً.");
+      config.donateFunds = config.donateFunds || [];
+      config.donateFunds.push({
+        id: Date.now(),
+        title,
+        desc: document.getElementById("newFundDesc").value.trim(),
+        price: Number(document.getElementById("newFundPrice").value) || 100
+      });
+      document.getElementById("newFundTitle").value = "";
+      document.getElementById("newFundDesc").value = "";
+      document.getElementById("newFundPrice").value = "";
+      renderAdminLists();
+      showToast("تمت إضافة البند. اضغط (حفظ الكل).");
+    }
+
+    function deleteDonateFund(id) {
+      config.donateFunds = (config.donateFunds || []).filter(f => f.id !== id);
+      renderAdminLists();
+    }
+
+    function exportConfigJson() {
+      const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "albaraa-config.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function importConfigJson(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          config = { ...DEFAULT_CONFIG, ...parsed };
+          saveConfigToStorage();
+          applyConfigToUI();
+          populateAdminFields();
+          showToast("تم استيراد الإعدادات بنجاح ✓");
+        } catch (err) {
+          showToast("ملف JSON غير صالح.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDefaultConfig() {
+      localStorage.removeItem("albaraa_site_config");
+      config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      applyConfigToUI();
+      populateAdminFields();
+      showToast("تمت إعادة الضبط وكلمة المرور أصبحت 123456 ✓");
+    }
+
+    function renderAdminLists() {
+      document.getElementById("adminNewsList").innerHTML = (config.news || []).map(n => `
+        <div class="flex items-center justify-between bg-brand-sand px-4 py-2.5 rounded-xl text-xs font-bold">
+          <span>${n.title} ${n.pdfName ? `(${n.pdfName})` : ''}</span>
+          <button onclick="deleteNews(${n.id})" class="text-red-600 font-black">حذف</button>
+        </div>
+      `).join("");
+      document.getElementById("adminReportsList").innerHTML = (config.reports || []).map(r => `
+        <div class="flex items-center justify-between bg-brand-sand px-4 py-2.5 rounded-xl text-xs font-bold">
+          <span>${r.title} (${r.category})</span>
+          <button onclick="deleteReport(${r.id})" class="text-red-600 font-black">حذف</button>
+        </div>
+      `).join("");
+      document.getElementById("adminFundsList").innerHTML = (config.donateFunds || []).map(f => `
+        <div class="flex items-center justify-between bg-brand-sand px-4 py-2.5 rounded-xl text-xs font-bold">
+          <span>${f.title} — ${f.price} ر.س</span>
+          <button onclick="deleteDonateFund(${f.id})" class="text-red-600 font-black">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", applyConfigToUI);
+  </script>
+</body>
+</html>
